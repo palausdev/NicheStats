@@ -54,6 +54,8 @@ Node 22 puede estar en `~/.local/node/bin` y no en el PATH: el Makefile lo añad
 | `src/server/db/` | `schema.ts`, migraciones SQL generadas, conexión (`index.ts`) |
 | `src/lib/` | Tipos compartidos (`types.ts`), formato de números/fechas, utilidades de texto Unicode, `api()` del cliente, `openVideo()` |
 | `src/components/` | `app/` (layout, compartidos), `niche/`, `channel/`, `board/` (lienzo y nodos), `projects/`, `video/` (ficha) |
+| `.claude/agents/investigador-nichos.md`, `.claude/skills/investigar-nicho/` | Agente y skill para investigar con los datos de la app. `ns.mjs` resume la API local: si cambias la forma de `/api/niche`, `/api/channel`, `/api/discover`, `/api/projects` o `/api/status`, actualízalo |
+| `docs/capturas/` | Imágenes del README, hechas con canales públicos |
 
 ## Reglas del proyecto
 
