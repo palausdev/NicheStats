@@ -95,8 +95,8 @@ function Canvas({ boardId }: { boardId: string }) {
       setAnalysis(b.analysis);
       setNodes(b.nodes.map((n) => ({ ...n, zIndex: n.type === 'frame' ? -1 : n.zIndex })) as Node[]);
       setEdges(b.edges as Edge[]);
-      if (b.viewport) rf.setViewport(b.viewport);
-      else setTimeout(() => rf.fitView({ padding: 0.2, maxZoom: 1 }), 50);
+      // El lienzo se monta después de cargar el panel: antes de eso, React Flow ignora la vista
+      setTimeout(() => (b.viewport ? rf.setViewport(b.viewport) : rf.fitView({ padding: 0.2, maxZoom: 1 })), 50);
       setTimeout(() => (loaded.current = true), 100);
     });
   }, [boardId]);
