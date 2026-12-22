@@ -1,0 +1,30 @@
+# compilados
+dist/
+.astro/
+
+# dependencias
+node_modules
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# secretos y configuración local
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# datos locales (base de datos, miniaturas guardadas, caché)
+data/
+
+# sistema / editores
+.DS_Store
+.idea/
+
+# worktrees de Claude Code
+.claude/worktrees/
+desktop/app
+release

@@ -1,0 +1,261 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Geist Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+/* ---------- NicheStats: tema oscuro propio ---------- */
+.dark {
+    --background: oklch(0.16 0.004 286);
+    --card: oklch(0.2 0.005 286);
+    --popover: oklch(0.21 0.005 286);
+    --muted: oklch(0.25 0.006 286);
+    --secondary: oklch(0.26 0.006 286);
+    --accent: oklch(0.28 0.008 286);
+    --primary: oklch(0.985 0 0);
+    --primary-foreground: oklch(0.2 0 0);
+    --brand: oklch(0.66 0.2 25);
+    /* Paleta categórica validada (modo oscuro) */
+    --chart-1: #3987e5;
+    --chart-2: #d95926;
+    --chart-3: #199e70;
+    --chart-4: #c98500;
+    --chart-5: #d55181;
+    --sidebar: oklch(0.18 0.005 286);
+    --sidebar-accent: oklch(0.25 0.008 286);
+}
+@theme inline {
+    --color-brand: var(--brand);
+    /* Colores de texto con significado: cada uno tiene versión clara y oscura con buen contraste */
+    --color-good: var(--good);
+    --color-warn: var(--warn);
+    --color-bad: var(--bad);
+    --color-info: var(--info);
+    --color-violet: var(--violet);
+    --color-hot: var(--hot);
+    --color-pink: var(--pink);
+}
+
+/* ---------- NicheStats: modo claro (Ajustes › Apariencia) ---------- */
+/* :not(.dark) para no pisar el tema oscuro, que también se aplica sobre <html> */
+:root:not(.dark) {
+    --background: oklch(0.975 0.002 286);
+    --sidebar: oklch(0.99 0.001 286);
+    --sidebar-accent: oklch(0.94 0.004 286);
+    --brand: oklch(0.6 0.2 25);
+    --chart-1: #3987e5;
+    --chart-2: #d95926;
+    --chart-3: #199e70;
+    --chart-4: #c98500;
+    --chart-5: #d55181;
+    --good: #0f7a55;
+    --warn: #8a5a00;
+    --bad: #c0362c;
+    --info: #1d64c4;
+    --violet: #5b4fc4;
+    --hot: #b8461a;
+    --pink: #ad2f62;
+}
+.dark {
+    --good: #5fd3a6;
+    --warn: #f2c14e;
+    --bad: #ff8a8a;
+    --info: #8fbcf3;
+    --violet: #c9c3f7;
+    --hot: #ff9d6e;
+    --pink: #f0a3c0;
+}
+
+/* React Flow en tema oscuro */
+.react-flow {
+    --xy-background-color: var(--background);
+    --xy-node-border-radius: 12px;
+    --xy-edge-stroke: oklch(0.6 0 0);
+    --xy-edge-stroke-selected: var(--chart-1);
+    --xy-handle-background-color: var(--chart-1);
+    --xy-minimap-background-color: var(--card);
+    --xy-controls-button-background-color: var(--card);
+    --xy-controls-button-background-color-hover: var(--accent);
+    --xy-controls-button-color: var(--foreground);
+    --xy-controls-button-border-color: var(--border);
+    --xy-selection-background-color: color-mix(in oklch, var(--chart-1) 12%, transparent);
+    --xy-selection-border: 1px dashed var(--chart-1);
+}
+.react-flow__node { font-family: var(--font-sans); }
+
+.prose-ai h1, .prose-ai h2, .prose-ai h3 { font-weight: 600; margin: 1.1em 0 .4em; }
+.prose-ai h1 { font-size: 1.15rem; } .prose-ai h2 { font-size: 1.05rem; } .prose-ai h3 { font-size: .95rem; }
+.prose-ai p { margin: .45em 0; line-height: 1.6; }
+.prose-ai ul, .prose-ai ol { margin: .4em 0 .6em 1.2em; } .prose-ai ul { list-style: disc; } .prose-ai ol { list-style: decimal; }
+.prose-ai li { margin: .2em 0; line-height: 1.55; }
+.prose-ai strong { color: var(--foreground); font-weight: 600; }
+.prose-ai table { width: 100%; font-size: .85em; border-collapse: collapse; margin: .6em 0; }
+.prose-ai th, .prose-ai td { border: 1px solid var(--border); padding: .3em .5em; text-align: left; }
+.prose-ai code { background: var(--muted); padding: .1em .3em; border-radius: 4px; font-size: .9em; }
+
+/* ---------- App de escritorio (macOS): ventana sin barra de título ----------
+   Electron oculta la barra gris (titleBarStyle: 'hidden' en desktop/main.cjs) y los tres botones de la
+   ventana quedan sobre la barra lateral. La franja .titlebar es invisible y sirve para arrastrar la ventana
+   (doble clic la maximiza); por eso la barra lateral y el contenido empiezan un poco más abajo. */
+.desktop .titlebar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2.5rem;
+  z-index: 40;
+  -webkit-app-region: drag;
+}
+.desktop [data-app-sidebar] { padding-top: 2.75rem; }
+.desktop [data-app-main] { padding-top: 2.75rem; }
+.desktop [data-app-main][data-full] { padding-top: 2.5rem; }
+/* Lo que se abre por encima (paneles, diálogos, menús, avisos) se tiene que poder pulsar aunque quede sobre la franja */
+.desktop [role='dialog'],
+.desktop [role='alertdialog'],
+.desktop [role='menu'],
+.desktop [role='listbox'],
+.desktop [data-radix-popper-content-wrapper],
+.desktop [data-sonner-toaster] {
+  -webkit-app-region: no-drag;
+}
+
+/* ---------- Tour guiado (Tour.tsx) ---------- */
+/* Borde naranja retroiluminado alrededor de lo que se explica, con un pulso suave */
+.tour-glow {
+  box-shadow: 0 0 0 2px #ff5a1f, 0 0 22px 4px rgb(255 90 31 / 0.55), inset 0 0 18px rgb(255 90 31 / 0.12);
+  animation: tour-glow 2.2s ease-in-out infinite;
+}
+@keyframes tour-glow {
+  0%, 100% { box-shadow: 0 0 0 2px #ff5a1f, 0 0 18px 3px rgb(255 90 31 / 0.5), inset 0 0 14px rgb(255 90 31 / 0.1); }
+  50% { box-shadow: 0 0 0 2px #ff7a45, 0 0 38px 10px rgb(255 90 31 / 0.32), inset 0 0 22px rgb(255 90 31 / 0.18); }
+}
+.tour-caret { animation: tour-caret 1s steps(1) infinite; }
+@keyframes tour-caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tour-glow, .tour-caret { animation: none; }
+}

@@ -1,0 +1,28 @@
+# Empaquetado de la app de escritorio (lo lanza scripts/desktop-build.mjs --dist).
+appId: dev.palausdev.nichestats-open
+productName: NicheStats Open
+copyright: Copyright © 2026 palausdev
+directories:
+  app: desktop/app
+  output: release
+  buildResources: desktop/build
+# Sin asar: el servidor corre en un proceso aparte que carga PGlite (WASM) desde disco
+asar: false
+files:
+  - "**/*"
+  - "!**/*.map"
+  - "!**/*.d.ts"
+  - "!**/README*"
+mac:
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+  category: public.app-category.productivity
+  # Sin firma de Apple Developer (identity: null): desktop/afterPack.cjs la firma «ad hoc» para que macOS
+  # no la dé por dañada. La primera vez se abre desde Ajustes → Privacidad y seguridad → Abrir igualmente.
+  identity: null
+afterPack: desktop/afterPack.cjs
+dmg:
+  title: NicheStats Open ${version}
+  artifactName: NicheStats-Open-${version}-${arch}.${ext}
+publish: null

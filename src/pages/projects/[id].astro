@@ -1,0 +1,6 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import ProjectWorkspace from '@/components/projects/ProjectWorkspace';
+const { id } = Astro.params;
+---
+<Layout title="Proyecto"><ProjectWorkspace client:load projectId={id!} /></Layout>

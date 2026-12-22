@@ -1,0 +1,6 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BoardCanvas from '@/components/board/BoardCanvas';
+const { id } = Astro.params;
+---
+<Layout title="Panel" full><BoardCanvas client:only="react" boardId={id!} /></Layout>

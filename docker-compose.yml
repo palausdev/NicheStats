@@ -1,0 +1,17 @@
+# Postgres 17 opcional. Por defecto la app usa Postgres embebido (PGlite) y no necesita esto.
+# Para usarlo:  docker compose up -d
+# y en .env:    DATABASE_URL=postgres://nichefinder:nichefinder@localhost:5432/nichefinder
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nichefinder
+      POSTGRES_PASSWORD: nichefinder
+      POSTGRES_DB: nichefinder
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

@@ -1,0 +1,60 @@
+---
+import '@/styles/global.css';
+import Sidebar from '@/components/app/Sidebar';
+import { Toaster } from '@/components/ui/sonner';
+import VideoDetailHost from '@/components/video/VideoDetailHost';
+import { isDesktop } from '@/server/env';
+import { getSetting } from '@/server/store';
+import { isTheme } from '@/lib/theme';
+import Tour from '@/components/app/Tour';
+
+interface Props { title?: string; full?: boolean; bare?: boolean }
+const { title = 'NicheStats', full = false, bare = false } = Astro.props;
+const path = Astro.url.pathname;
+// En la app de escritorio la ventana no tiene barra de título: ver «App de escritorio» en global.css
+const desktop = isDesktop();
+// Apariencia (Ajustes): oscuro por defecto. «Sistema» se resuelve en el navegador con el script de <head>.
+const saved = await getSetting<string>('theme', 'dark');
+const theme = isTheme(saved) ? saved : 'dark';
+---
+<!doctype html>
+<html lang="es" data-theme={theme} class:list={[theme === 'dark' && 'dark', desktop && 'desktop']}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- YouTube bloquea sus imágenes (429) si la petición lleva Referer de otra web -->
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>{title} · NicheStats</title>
+    <script is:inline>
+      // Tema «sistema»: sigue el modo claro/oscuro del ordenador, también si cambia con la app abierta
+      (function () {
+        var root = document.documentElement;
+        var mq = matchMedia('(prefers-color-scheme: dark)');
+        var sync = function () {
+          if (root.dataset.theme === 'system') root.classList.toggle('dark', mq.matches);
+        };
+        sync();
+        mq.addEventListener('change', sync);
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-background text-foreground antialiased">
+    {desktop && <div class="titlebar" aria-hidden="true" />}
+    {bare ? (
+      <main><slot /></main>
+    ) : (
+      <div class="flex min-h-screen">
+        <Sidebar client:load path={path} compact={full} />
+        <main data-app-main data-full={full ? '' : undefined} class:list={['min-w-0 flex-1', full ? 'h-screen overflow-hidden' : 'px-6 py-6 lg:px-10']}>
+          <slot />
+        </main>
+      </div>
+    )}
+    <Toaster client:load richColors position="bottom-right" />
+    <VideoDetailHost client:load />
+    {!bare && <Tour client:only="react" />}
+  </body>
+</html>

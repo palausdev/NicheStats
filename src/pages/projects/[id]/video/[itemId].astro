@@ -1,0 +1,6 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import VideoWorkspace from '@/components/projects/VideoWorkspace';
+const { id, itemId } = Astro.params;
+---
+<Layout title="Vídeo"><VideoWorkspace client:load projectId={id!} itemId={itemId!} /></Layout>
